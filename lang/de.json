@@ -7294,5 +7294,18 @@
     "The panel couldn’t reach cloudflared’s ready check. Check the cloudflared container is running.": "Das Panel hat die Bereitschaftsprüfung von cloudflared nicht erreicht. Prüfen Sie, ob der cloudflared-Container läuft.",
     "The panel’s certificate and how visitors reach it.": "Das Zertifikat des Panels und wie Besucher es erreichen.",
     "has an expired HTTPS certificate": "hat ein abgelaufenes HTTPS-Zertifikat",
-    "has an HTTPS certificate that expires": "hat ein HTTPS-Zertifikat, das abläuft"
+    "has an HTTPS certificate that expires": "hat ein HTTPS-Zertifikat, das abläuft",
+    "1 service to restart": "1 Dienst neu starten",
+    ":count services to restart": ":count Dienste neu starten",
+    "1 service still runs the old files": "1 Dienst nutzt noch die alten Dateien",
+    ":count services still run the old files": ":count Dienste nutzen noch die alten Dateien",
+    "Restarting them applies the update, no reboot needed. Each one is down for a moment.": "Ein Neustart der Dienste spielt das Update ein, ohne Reboot. Jeder ist kurz weg.",
+    "Left out: :name, since restarting it restarts every container or VM it runs.": "Ausgelassen: :name, weil ein Neustart jeden Container und jede VM darin neu startet.",
+    "Left out: :names, since restarting them restarts every container or VM they run.": "Ausgelassen: :names, weil ein Neustart jeden Container und jede VM darin neu startet.",
+    "A newer kernel is installed (:newest). Only restarting the machine starts it.": "Ein neuerer Kernel ist installiert (:newest). Erst ein Neustart der Maschine startet ihn.",
+    "Restart :count services": ":count Dienste neu starten",
+    "Restarting services…": "Dienste werden neu gestartet…",
+    "Services restarted": "Dienste neu gestartet",
+    "These didn’t come back up: :units": "Diese sind nicht wieder hochgekommen: :units",
+    "Services restarted on :machineName.": "Dienste auf :machineName neu gestartet."
 }

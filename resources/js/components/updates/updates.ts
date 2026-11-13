@@ -64,6 +64,7 @@ export type UpdatesMachine = {
     updates: number;
     security: number;
     rebootRequired: boolean;
+    staleServices: number;
     checkedAt: string | null;
     complete: boolean;
     held: string[];

@@ -7294,5 +7294,18 @@
     "The panel couldn’t reach cloudflared’s ready check. Check the cloudflared container is running.": "El panel no pudo llegar a la comprobación de cloudflared. Comprueba que el contenedor cloudflared está en marcha.",
     "The panel’s certificate and how visitors reach it.": "El certificado del panel y cómo llegan a él los visitantes.",
     "has an expired HTTPS certificate": "tiene un certificado HTTPS caducado",
-    "has an HTTPS certificate that expires": "tiene un certificado HTTPS que caduca"
+    "has an HTTPS certificate that expires": "tiene un certificado HTTPS que caduca",
+    "1 service to restart": "1 servicio por reiniciar",
+    ":count services to restart": ":count servicios por reiniciar",
+    "1 service still runs the old files": "1 servicio sigue usando los archivos antiguos",
+    ":count services still run the old files": ":count servicios siguen usando los archivos antiguos",
+    "Restarting them applies the update, no reboot needed. Each one is down for a moment.": "Reiniciarlos aplica la actualización, sin reiniciar la máquina. Cada uno se cae un momento.",
+    "Left out: :name, since restarting it restarts every container or VM it runs.": "Fuera: :name, porque reiniciarlo reinicia cada contenedor o VM que ejecuta.",
+    "Left out: :names, since restarting them restarts every container or VM they run.": "Fuera: :names, porque reiniciarlos reinicia cada contenedor o VM que ejecutan.",
+    "A newer kernel is installed (:newest). Only restarting the machine starts it.": "Hay un kernel más nuevo instalado (:newest). Solo arranca si reinicias la máquina.",
+    "Restart :count services": "Reiniciar :count servicios",
+    "Restarting services…": "Reiniciando servicios…",
+    "Services restarted": "Servicios reiniciados",
+    "These didn’t come back up: :units": "Estos no volvieron a arrancar: :units",
+    "Services restarted on :machineName.": "Servicios reiniciados en :machineName."
 }

@@ -180,7 +180,7 @@ class MachineController extends Controller
                 'count' => $machine->updates_count,
                 'security' => $machine->security_updates_count,
                 'checkedAt' => $machine->updates_checked_at?->toIso8601String(),
-                'rebootRequired' => $machine->reboot_required,
+                'rebootRequired' => $machine->needsReboot(),
                 'packages' => MachinePackageUpdate::query()
                     ->where('machine_id', $machine->id)
                     ->orderByDesc('security')
