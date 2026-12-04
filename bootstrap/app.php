@@ -48,15 +48,10 @@ return Application::configure(basePath: dirname(__DIR__))
         },
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        // Keep Laravel's per-request proxy reset, but trust only the HTTPS
-        // scheme from the explicitly configured self-hosted proxy peers.
-        $middleware->trustProxies(
-            at: array_values(array_filter(array_map(
-                'trim',
-                explode(',', (string) env('SERVEROS_TRUSTED_PROXIES', '')),
-            ))),
-            headers: Request::HEADER_X_FORWARDED_PROTO,
-        );
+        // TrustCloudflare owns per-request proxy state (including the
+        // forwarded-proto-only allowlist); Laravel's default would reset it
+        // later in the stack after early installer redirects have run.
+        $middleware->remove(\Illuminate\Http\Middleware\TrustProxies::class);
 
         $middleware->prepend(ResolveWorkspacePath::class);
         $middleware->prepend(ResolveCustomDomain::class);

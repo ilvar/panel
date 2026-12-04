@@ -27,6 +27,14 @@ class TrustCloudflare
     {
         $edge = (string) $request->server->get('REMOTE_ADDR');
 
+        // Symfony keeps this state process-wide in FrankenPHP workers, so
+        // reset it per request and trust only the configured proxy's scheme.
+        Request::setTrustedProxies([], Request::HEADER_X_FORWARDED_PROTO);
+        $trustedProxies = config('serveros.trusted_proxies', []);
+        if ($edge !== '' && $trustedProxies !== [] && IpUtils::checkIp($edge, $trustedProxies)) {
+            Request::setTrustedProxies([$edge], Request::HEADER_X_FORWARDED_PROTO);
+        }
+
         $visitor = trim((string) $request->headers->get('CF-Connecting-IP'));
 
         $tunnel = self::throughTunnel($edge);
