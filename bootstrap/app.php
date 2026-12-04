@@ -51,7 +51,10 @@ return Application::configure(basePath: dirname(__DIR__))
         // Keep Laravel's per-request proxy reset, but trust only the HTTPS
         // scheme from the explicitly configured self-hosted proxy peers.
         $middleware->trustProxies(
-            at: config('serveros.trusted_proxies', []),
+            at: array_values(array_filter(array_map(
+                'trim',
+                explode(',', (string) env('SERVEROS_TRUSTED_PROXIES', '')),
+            ))),
             headers: Request::HEADER_X_FORWARDED_PROTO,
         );
 
