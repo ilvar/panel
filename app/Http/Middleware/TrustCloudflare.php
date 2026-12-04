@@ -31,8 +31,17 @@ class TrustCloudflare
         // Only trust the scheme header, and only from configured proxy peers.
         Request::setTrustedProxies([], Request::HEADER_X_FORWARDED_PROTO);
         $trustedProxies = config('serveros.trusted_proxies', []);
-        if ($edge !== '' && $trustedProxies !== [] && IpUtils::checkIp($edge, $trustedProxies)) {
+        $trustedPeer = $edge !== '' && $trustedProxies !== [] && IpUtils::checkIp($edge, $trustedProxies);
+        if ($trustedPeer) {
             Request::setTrustedProxies([$edge], Request::HEADER_X_FORWARDED_PROTO);
+        }
+        if ($request->query('_proxy_diag') === '1') {
+            logger()->notice('ServerOS forwarded-scheme diagnostic', [
+                'peer' => $edge,
+                'forwarded_proto' => $request->headers->get('X-Forwarded-Proto'),
+                'trusted_peer' => $trustedPeer,
+                'secure' => $request->isSecure(),
+            ]);
         }
 
         $visitor = trim((string) $request->headers->get('CF-Connecting-IP'));
