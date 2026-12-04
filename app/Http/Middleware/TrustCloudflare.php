@@ -26,6 +26,15 @@ class TrustCloudflare
     public function handle(Request $request, Closure $next): Response
     {
         $edge = (string) $request->server->get('REMOTE_ADDR');
+
+        // Reset Symfony's process-wide proxy state for long-lived workers.
+        // Only trust the scheme header, and only from configured proxy peers.
+        Request::setTrustedProxies([], Request::HEADER_X_FORWARDED_PROTO);
+        $trustedProxies = config('serveros.trusted_proxies', []);
+        if ($edge !== '' && $trustedProxies !== [] && IpUtils::checkIp($edge, $trustedProxies)) {
+            Request::setTrustedProxies([$edge], Request::HEADER_X_FORWARDED_PROTO);
+        }
+
         $visitor = trim((string) $request->headers->get('CF-Connecting-IP'));
 
         $tunnel = self::throughTunnel($edge);

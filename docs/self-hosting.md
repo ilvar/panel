@@ -168,6 +168,16 @@ Machines are the exception. They connect to the gateway with their own certifica
 
 Then open `https://panel.example.com` and set it up as usual. The address step checks the tunnel and the gateway's name.
 
+### Behind another reverse proxy
+
+You can put the panel behind another reverse proxy, including one on a private network. The proxy should pass `X-Forwarded-Proto` and the original `Host` header to the panel's HTTP service. Set `SERVEROS_TRUSTED_PROXIES` in the panel environment to the IP address or CIDR of the proxy as seen by the panel, for example:
+
+```dotenv
+SERVEROS_TRUSTED_PROXIES=10.42.3.144
+```
+
+Use the narrowest stable address or range for your proxy. Do not set this to `*` or to a network containing untrusted clients: the panel will trust that proxy's `X-Forwarded-Proto` value when deciding whether to generate HTTPS URLs. This setting trusts only that scheme header; it does not trust forwarded host or client-IP headers.
+
 The script adds this to `/opt/serveros/.env`:
 
 | Setting                                                | What it does                                                                            |

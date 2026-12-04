@@ -25,6 +25,13 @@ return [
     // visitor's address comes from Cloudflare's headers.
     'tunnel' => env('SERVEROS_TUNNEL'),
 
+    // Proxy addresses allowed to set X-Forwarded-Proto for the panel.
+    // Keep this limited to the actual reverse proxy, not arbitrary clients.
+    'trusted_proxies' => array_values(array_filter(array_map(
+        'trim',
+        explode(',', (string) env('SERVEROS_TRUSTED_PROXIES', '')),
+    ))),
+
     // cloudflared's ready check, on its metrics port next to the panel.
     'tunnel_ready_url' => env('SERVEROS_TUNNEL_READY_URL', 'http://cloudflared:20241/ready'),
 
