@@ -48,6 +48,13 @@ return Application::configure(basePath: dirname(__DIR__))
         },
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Keep Laravel's per-request proxy reset, but trust only the HTTPS
+        // scheme from the explicitly configured self-hosted proxy peers.
+        $middleware->trustProxies(
+            at: config('serveros.trusted_proxies', []),
+            headers: Request::HEADER_X_FORWARDED_PROTO,
+        );
+
         $middleware->prepend(ResolveWorkspacePath::class);
         $middleware->prepend(ResolveCustomDomain::class);
         $middleware->prepend(RedirectLegacyWorkspaceHost::class);
