@@ -28,6 +28,9 @@ concurrency:
 jobs:
     plan:
         name: Decide
+        # Official releases need upstream CI, panel-ee credentials and registry
+        # access. Forks use build-fork-image.yml instead of inherited tags.
+        if: github.repository == 'serveroshq/panel'
         runs-on: ubuntu-24.04
         timeout-minutes: 10
         permissions:
